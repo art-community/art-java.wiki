@@ -1,4 +1,3 @@
-# Concept & Motivation
 # Use cases
 # Modules and their capabilities
 # How to start
