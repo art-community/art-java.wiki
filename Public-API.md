@@ -24,6 +24,38 @@ Config remoteConfig(String sectionId)
 Config remoteConfig()
 ```
 
+GrpcConfigProvider
+```java
+Config grpcServerConfig()
+Config grpcCommunicationConfig()
+```
+
+GrpcConfigProvider
+```java
+Config grpcServerConfig()
+Config grpcCommunicationConfig()
+```
+
+HttpConfigProvider
+```java
+Config httpServerConfig()
+Config httpCommunicationConfig()
+```
+
+KafkaConfigProvider
+```java
+Config kafkaBrokerConfig()
+Config kafkaConsumerConfig()
+Config kafkaProducerConfig()
+```
+LoggingConfigProvider
+```java
+Config loggingConfig()
+```
+
+
+
+
 ## Core API and Java extensions
 Caster
 ```java
@@ -198,4 +230,11 @@ ignoreException(ExceptionRunnable action, Consumer<Throwable> onException)
 ignoreException(ExceptionCallable<T> action, Function<Throwable, T> onException)
 wrapException(Runnable action, ExceptionFactory<?> exceptionFactory)
 wrapException(Callable<T> action, ExceptionFactory<?> exceptionFactory)
+```
+
+## Value API
+
+Value
+```java
+
 ```
