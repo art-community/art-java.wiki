@@ -8,7 +8,7 @@ Config config(String configId)
 Config config(String configId, ConfigType configType)
 ```
 
-AgileConfigurationsActivator
+### AgileConfigurationsActivator
 ```java
 useAgileConfigurations()
 useAgileConfigurations(String moduleId)
@@ -16,7 +16,7 @@ useRemoteAgileConfigurations()
 useRemoteAgileConfigurations(String mainModuleId) 
 ```
 
-RemoteConfigProvider
+### RemoteConfigProvider
 ```java
 useRemoteConfigurations()
 useRemoteConfigurations(ContextInitialConfiguration contextInitialConfiguration)
@@ -24,37 +24,122 @@ Config remoteConfig(String sectionId)
 Config remoteConfig()
 ```
 
-GrpcConfigProvider
+### GrpcConfigProvider
 ```java
 Config grpcServerConfig()
 Config grpcCommunicationConfig()
 ```
 
-GrpcConfigProvider
+### GrpcConfigProvider
 ```java
 Config grpcServerConfig()
 Config grpcCommunicationConfig()
 ```
 
-HttpConfigProvider
+### HttpConfigProvider
 ```java
 Config httpServerConfig()
 Config httpCommunicationConfig()
 ```
 
-KafkaConfigProvider
+### KafkaConfigProvider
 ```java
 Config kafkaBrokerConfig()
 Config kafkaConsumerConfig()
 Config kafkaProducerConfig()
 ```
-LoggingConfigProvider
+### LoggingConfigProvider
 ```java
 Config loggingConfig()
 ```
 
+### MetricsConfigProvider
+```java
+Config metricsConfig()
+```
 
+### MetricsConfigProvider
+```java
+Config networkManagerConfig()
+```
 
+### RocksDbConfigProvider
+```java
+Config rocksDbConfig()
+```
+
+### RsocketConfigProvider
+```java
+Config rsocketConfig()
+```
+
+### ServiceConfigProvider
+```java
+CircuitBreakerServiceConfig getCircuitBreakerServiceConfig(String sectionId)
+RateLimiterServiceConfig getRateLimiterServiceConfig(String sectionId)
+BulkheadServiceConfig getBulkheadServiceConfig(String sectionId)
+RetryServiceConfig getRetryServiceConfig(String sectionId)
+DeactivationConfig getServiceDeactivationConfig(String serviceId)
+Config serviceConfig(String serviceId)
+Config serviceConfig()
+```
+
+### SqlConfigProvider
+```java
+Config sqlDbConfig()
+```
+
+### TarantoolConfigProvider
+```java
+Config tarantoolConfig()
+```
+
+### ConfigExtensions
+```java
+String configString(String sectionId, String path)
+Integer configInt(String sectionId, String path)
+Long configLong(String sectionId, String path)
+Double configDouble(String sectionId, String path)
+Boolean configBoolean(String sectionId, String path)
+List<String> configStringList(String sectionId, String path)
+List<Integer> configIntList(String sectionId, String path)
+List<Long> configLongList(String sectionId, String path)
+List<Double> configDoubleList(String sectionId, String path)
+List<Boolean> configBooleanList(String sectionId, String path)
+String configString(String path)
+Integer configInt(String path)
+Long configLong(String path)
+Double configDouble(String path)
+Boolean configBoolean(String path)
+List<String> configStringList(String path)
+List<Integer> configIntList(String path)
+List<Long> configLongList(String path)
+List<Double> configDoubleList(String path)
+List<Boolean> configBooleanList(String path)
+String configString(String sectionId, String path, String defaultValue)
+Integer configInt(String sectionId, String path, int defaultValue)
+Double configDouble(String sectionId, String path, double defaultValue)
+Long configLong(String sectionId, String path, long defaultValue)
+Boolean configBoolean(String sectionId, String path, boolean defaultValue)
+List<String> configStringList(String sectionId, String path, List<String> defaultValue)
+List<Integer> configIntList(String sectionId, String path, List<Integer> defaultValue)
+List<Double> configDoubleList(String sectionId, String path, List<Double> defaultValue)
+List<Long> configLongList(String sectionId, String path, List<Long> defaultValue)
+List<Boolean> configBooleanList(String sectionId, String path, List<Boolean> defaultValue)
+Config configInner(String sectionId, String path)
+Config configInner(String path)
+Map<String, T> configMap(String path, Function<Config, T> configMapper)
+Map<String, T> configMap(String path, BiFunction<String, Config, T> configMapper)
+Map<String, Config> configMap(String path)
+<T> Map<String, T> configMap(String sectionId, String path, Function<Config, T> configMapper)
+Map<String, Config> configMap(String sectionId, String path)
+<T> Map<String, T> configMap(String path, Function<Config, T> configMapper, Map<String, T> defaultValues)
+<T> Map<String, T> configMap(String path, BiFunction<String, Config, T> configMapper, Map<String, T> defaultValues)
+<T> Map<String, T> configMap(String sectionId, String path, Function<Config, T> configMapper, Map<String, T> defaultValues)
+boolean hasPath(String sectionId, String path)
+boolean hasPath(String path)
+Properties configProperties(String sectionId, String key)
+```
 
 ## Core API and Java extensions
 Caster
