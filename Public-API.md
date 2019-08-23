@@ -147,3 +147,55 @@ treeOf(Collection<T> elements, Comparator<T> comparator)
 pairOf(K k, V v)
 ```
 
+CauseHandler
+```java
+CauseHandler handleCause(Throwable outer)
+```
+
+JarExtensions
+```java
+insideJar()
+extractCurrentJar()
+extractCurrentJar(String directory)
+extractJar(String jarPath)
+extractJar(String jarPath, String directory)
+extractCurrentJarEntry(String entryRegex)
+extractCurrentJarEntry(String entryRegex, String directory)
+extractJarEntry(String jarPath, String entryRegex)
+extractJarEntry(String jarPath, String entryRegex, String directory)
+```
+
+IpAddressProvider
+```java
+String getIpAddress()
+```
+
+PortSelector
+```java
+int findAvailableTcpPort()
+int findAvailableTcpPort(int minPort)
+int findAvailableTcpPort(int minPort, int maxPort)
+Set<Integer> findAvailableTcpPorts(int numRequested)
+Set<Integer> findAvailableTcpPorts(int numRequested, int minPort, int maxPort)
+int findAvailableUdpPort()
+int findAvailableUdpPort(int minPort)
+int findAvailableUdpPort(int minPort, int maxPort)
+Set<Integer> findAvailableUdpPorts(int numRequested)
+Set<Integer> findAvailableUdpPorts(int numRequested, int minPort, int maxPort)
+```
+
+Replacer
+```java
+replaceWith(T current, T from, T to)
+```
+
+ExceptionWrapper
+```java
+wrapException(Runnable action)
+wrapException(Callable<T> action)
+ignoreException(ExceptionRunnable action)
+ignoreException(ExceptionRunnable action, Consumer<Throwable> onException)
+ignoreException(ExceptionCallable<T> action, Function<Throwable, T> onException)
+wrapException(Runnable action, ExceptionFactory<?> exceptionFactory)
+wrapException(Callable<T> action, ExceptionFactory<?> exceptionFactory)
+```
