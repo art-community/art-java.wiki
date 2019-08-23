@@ -1,6 +1,6 @@
 ## Configuration API
 
-ConfigProvider
+### ConfigProvider
 ```java
 Config commonConfig()
 Config commonConfig(ConfigType configType)
