@@ -1,3 +1,5 @@
+# Public API Specification
+
 ## Configuration API
 
 ### ConfigProvider
@@ -7,7 +9,6 @@ Config commonConfig(ConfigType configType)
 Config config(String configId)
 Config config(String configId, ConfigType configType)
 ```
-
 ### AgileConfigurationsActivator
 ```java
 useAgileConfigurations()
@@ -15,7 +16,6 @@ useAgileConfigurations(String moduleId)
 useRemoteAgileConfigurations()
 useRemoteAgileConfigurations(String mainModuleId) 
 ```
-
 ### RemoteConfigProvider
 ```java
 useRemoteConfigurations()
@@ -23,25 +23,21 @@ useRemoteConfigurations(ContextInitialConfiguration contextInitialConfiguration)
 Config remoteConfig(String sectionId)
 Config remoteConfig()
 ```
-
 ### GrpcConfigProvider
 ```java
 Config grpcServerConfig()
 Config grpcCommunicationConfig()
 ```
-
 ### GrpcConfigProvider
 ```java
 Config grpcServerConfig()
 Config grpcCommunicationConfig()
 ```
-
 ### HttpConfigProvider
 ```java
 Config httpServerConfig()
 Config httpCommunicationConfig()
 ```
-
 ### KafkaConfigProvider
 ```java
 Config kafkaBrokerConfig()
@@ -52,27 +48,22 @@ Config kafkaProducerConfig()
 ```java
 Config loggingConfig()
 ```
-
 ### MetricsConfigProvider
 ```java
 Config metricsConfig()
 ```
-
 ### MetricsConfigProvider
 ```java
 Config networkManagerConfig()
 ```
-
 ### RocksDbConfigProvider
 ```java
 Config rocksDbConfig()
 ```
-
 ### RsocketConfigProvider
 ```java
 Config rsocketConfig()
 ```
-
 ### ServiceConfigProvider
 ```java
 CircuitBreakerServiceConfig getCircuitBreakerServiceConfig(String sectionId)
@@ -83,17 +74,14 @@ DeactivationConfig getServiceDeactivationConfig(String serviceId)
 Config serviceConfig(String serviceId)
 Config serviceConfig()
 ```
-
 ### SqlConfigProvider
 ```java
 Config sqlDbConfig()
 ```
-
 ### TarantoolConfigProvider
 ```java
 Config tarantoolConfig()
 ```
-
 ### ConfigExtensions
 ```java
 String configString(String sectionId, String path)
@@ -142,17 +130,17 @@ Properties configProperties(String sectionId, String key)
 ```
 
 ## Core API and Java extensions
-Caster
+### Caster
 ```java
 <T> T cast(Object obj)
 ```
-CheckerForEmptiness
+### CheckerForEmptiness
 ```java
 boolean isNotEmpty(something)
 boolean isEmpty(something)
 <T> T ifEmpty(checkingValue, alternative)
 ```
-Constants:
+### Constants:
 * ArrayConstants
 * BufferConstants
 * BuilderValidatorErrors
@@ -172,8 +160,7 @@ Constants:
 * SystemNamePatterns
 * SystemProperties
 * ThreadConstants
-
-Context
+### Context
 ```java
 contextConfiguration()
 withDefaultContext()
@@ -205,21 +192,18 @@ context()
 recreateContext(ContextInitialConfiguration contextInitialConfiguration)
 initContext(ContextInitialConfiguration contextInitialConfiguration)
 ```
-
-WslPathConverter
+### WslPathConverter
 ```java
 convertToWslPath(String windowsPath)
 ```
-
-SystemDeterminant
+### SystemDeterminant
 ```java
 isWindows()
 isMac()
 isUnix()
 isSolaris()
 ```
-
-Extensions
+### Extensions
 * ArraysExtensions
 * CollectionExtensions
 * DateExtensions
@@ -233,8 +217,7 @@ Extensions
 * OptionalExtensions
 * StringExtensions
 * ThreadExtensions
-
-CollectionsFactory
+### CollectionsFactory
 ```java
 mapOf(K k, V v)
 mapOf()
@@ -263,13 +246,11 @@ treeOf(T... elements)
 treeOf(Collection<T> elements, Comparator<T> comparator)
 pairOf(K k, V v)
 ```
-
-CauseHandler
+### CauseHandler
 ```java
 CauseHandler handleCause(Throwable outer)
 ```
-
-JarExtensions
+### JarExtensions
 ```java
 insideJar()
 extractCurrentJar()
@@ -281,13 +262,11 @@ extractCurrentJarEntry(String entryRegex, String directory)
 extractJarEntry(String jarPath, String entryRegex)
 extractJarEntry(String jarPath, String entryRegex, String directory)
 ```
-
-IpAddressProvider
+### IpAddressProvider
 ```java
 String getIpAddress()
 ```
-
-PortSelector
+### PortSelector
 ```java
 int findAvailableTcpPort()
 int findAvailableTcpPort(int minPort)
@@ -300,13 +279,11 @@ int findAvailableUdpPort(int minPort, int maxPort)
 Set<Integer> findAvailableUdpPorts(int numRequested)
 Set<Integer> findAvailableUdpPorts(int numRequested, int minPort, int maxPort)
 ```
-
-Replacer
+### Replacer
 ```java
 replaceWith(T current, T from, T to)
 ```
-
-ExceptionWrapper
+### ExceptionWrapper
 ```java
 wrapException(Runnable action)
 wrapException(Callable<T> action)
@@ -319,7 +296,7 @@ wrapException(Callable<T> action, ExceptionFactory<?> exceptionFactory)
 
 ## Value API
 
-Value
+### Value
 ```java
 
 ```
