@@ -1,1 +1,40 @@
-Welcome to the ART!
+# Welcome to the ART!
+
+## Okey, ART. Lets start!
+
+### Create youre project directory and place build.gradle.kts file into:
+
+```kotlin
+plugins {
+    id("io.github.art.project") version "1.0.68" // apply ART plugin for simplify project Gradle configuring
+}
+
+repositories {
+   jcenter()
+}
+
+art {
+  idea() // apply Intellij IDEA Gradle configuration
+  lombok() // add Lombok
+  embeddedModules {
+    kit() // add ART modules to project as embedded dependencies (include into result *jar)
+  }
+}
+```
+
+### Create MainModule.java inside src/main/java directory
+```
+public class MainModule {
+   public static void main(String[] args) {
+      useAgileConfigurations(MainModule.class);
+      httpGet("/hello")
+         .responseMapper(StringPrimitive.fromModel)
+         .produce(() -> "Hello, Art!");
+     httpServer().await();
+   }
+}
+```
+
+### Look into logs
+
+### Open browser and see magic
