@@ -1,6 +1,9 @@
 # Okey, ART. Lets start!
 
-### Create youre project directory and place build.gradle.kts file into:
+### Open Intellij IDEA and create new project with Gradle template
+
+
+### Create Gradle youre project directory and place build.gradle.kts file into:
 
 ```kotlin
 plugins {
