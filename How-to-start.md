@@ -1,8 +1,9 @@
 # Okey, ART. Lets start!
 
 ### Open Intellij IDEA and create new project with Gradle template
-
-
+![](https://i.ibb.co/9q93W4y/2019-08-26-140804.png)
+![](https://i.ibb.co/BNRz30D/image.png)
+![](https://i.ibb.co/Th3Dqvy/image.png)
 ### Create Gradle youre project directory and place build.gradle.kts file into:
 
 ```kotlin
