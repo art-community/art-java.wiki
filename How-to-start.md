@@ -45,7 +45,6 @@ Now click "Import gradle project".
 ``` java
 import static ru.art.config.extensions.activator.AgileConfigurationsActivator.useAgileConfigurations;
 import static ru.art.entity.PrimitiveMapping.StringPrimitive.fromModel;
-import static ru.art.http.constants.MimeToContentTypeMapper.textHtmlUtf8;
 import static ru.art.http.server.HttpServer.httpServer;
 import static ru.art.http.server.function.HttpServiceFunction.httpGet;
 
@@ -53,8 +52,6 @@ public class MainModule {
     public static void main(String[] args) {
         useAgileConfigurations(MainModule.class.getName());
         httpGet("/hello")
-                .producesMimeType(textHtmlUtf8())
-                .ignoreRequestAcceptType()
                 .responseMapper(fromModel)
                 .produce(() -> "<h1>Hello, ART!</h1>");
         httpServer().await();
@@ -71,4 +68,4 @@ Registered HTTP service method for path: 'http://<your_ip>:<selected_port>/hello
 ```
 
 ### Open browser with url http://<your_ip>:<selected_port>/hello and see magic
-https://i.ibb.co/x53YDpR/image.png
+![](https://i.ibb.co/x53YDpR/image.png)
