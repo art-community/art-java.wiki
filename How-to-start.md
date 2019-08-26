@@ -1,6 +1,4 @@
-# Welcome to the ART!
-
-## Okey, ART. Lets start!
+# Okey, ART. Lets start!
 
 ### Create youre project directory and place build.gradle.kts file into:
 
